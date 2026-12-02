@@ -18,6 +18,7 @@ body {
   font-family: 'Hanken Grotesk', system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.45;
+  overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -50,8 +51,11 @@ body {
 
 .scene {
   position: relative;
-  height: 46dvh;
+  height: 50dvh;
   min-height: 260px;
+  /* full-bleed: break out of .app's padding/max-width so the map is never cropped at the sides */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 .scene canvas { display: block; }
 
@@ -151,6 +155,44 @@ input {
   border-radius: 16px;
   background: #fff;
   color: var(--ink);
+}
+
+.scanbtn { margin-top: 4px; }
+
+/* In-app QR scanner */
+.scanner { position: fixed; inset: 0; z-index: 50; background: var(--ink); }
+.scanner[hidden] { display: none; }
+.scanner video { width: 100%; height: 100%; object-fit: cover; }
+.scanner .frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(68vw, 300px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 5px solid var(--pink);
+  border-radius: 28px;
+  box-shadow: 0 0 0 100vmax rgba(10, 10, 10, .45);
+}
+.scanner .close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: 16px;
+  background: var(--cream);
+  padding: 8px 18px;
+}
+.scanmsg {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  font-weight: 800;
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 18px;
+  padding: 10px 14px;
 }
 
 /* print.html */

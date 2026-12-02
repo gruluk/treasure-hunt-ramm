@@ -19,6 +19,7 @@
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 </head>
 <body>
   <main class="app">
@@ -33,6 +34,12 @@
     </div>
     <section class="card" id="card" aria-live="polite"></section>
   </main>
+  <div class="scanner" id="scanner" hidden>
+    <video playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+    <button class="btn close" id="scanclose"></button>
+    <p class="scanmsg" id="scanmsg" role="status"></p>
+  </div>
   <script type="module" src="/app.js"></script>
 </body>
 </html>

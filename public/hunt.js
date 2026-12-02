@@ -4,14 +4,14 @@
 export default {
   title: 'Skattejakten',
   intro:
-    'Noen har gjemt en skatt her i leiligheten… 💎 Løs gåtene, finn QR-kodene og skann dem med kameraet. Hver kode låser opp neste ledetråd.',
+    'Noen har gjemt en skatt her i leiligheten… Løs gåtene, finn QR-kodene og skann dem med kameraet. Hver kode låser opp neste ledetråd.',
 
   // Shown after pressing Start: leads to clue #1
   firstRiddle: 'PLACEHOLDER: Jeg er kald inni, men varm i hjertet. Se etter meg der maten bor.',
 
   // Shown when the last clue is found
   finale: {
-    title: 'Du fant skatten! 🎉',
+    title: 'Du fant skatten!',
     text: 'PLACEHOLDER: Gratulerer, skattejeger! Premien venter på deg …',
   },
 
@@ -52,20 +52,25 @@ export default {
     start: 'Start jakten ✦',
     clueOf: 'Ledetråd {n} av {total}',
     nextRiddle: 'Neste gåte',
-    scanHint: 'Fant du QR-koden? Skann den med kameraet 📷',
+    scanHint: 'Fant du QR-koden? Skann den her:',
+    scan: 'Skann QR-kode',
+    scanTitle: 'Rett kameraet mot QR-koden',
+    cameraError: 'Fikk ikke tilgang til kameraet. Gi tilgang i nettleseren, eller bruk kamera-appen.',
+    notOurCode: 'Det er ikke en av våre QR-koder',
+    close: 'Lukk',
     found: 'Du fant ledetråd {n}!',
     answerFirst: 'Men først …',
     answerPlaceholder: 'Ditt svar',
     submit: 'Lås opp',
-    wrong: 'Nope! Prøv igjen 🙈',
-    tooEarly: 'Oi, litt for tidlig! 👀',
+    wrong: 'Nope! Prøv igjen',
+    tooEarly: 'Oi, litt for tidlig!',
     tooEarlyText: 'Du har hoppet over en ledetråd. Finn den først!',
-    unknown: 'Hmm, denne koden kjenner jeg ikke 🤔',
+    unknown: 'Hmm, denne koden kjenner jeg ikke',
     backHome: 'Til gåten',
     toFinale: 'Se skatten ✦',
     done: 'Ferdig!',
-    nothingHere: 'ingenting funnet her ennå 👀',
-    foundHere: '{n} funnet her ⭐',
+    nothingHere: 'ingenting funnet her ennå',
+    foundHere: '{n} funnet her',
     mapHint: 'Dra for å snu · knip for å zoome · trykk på et rom',
   },
 };

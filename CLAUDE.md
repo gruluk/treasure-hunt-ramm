@@ -45,7 +45,7 @@ Room ids: `stue` (living + dining), `kjokken`, `bad` (small bathroom by the kitc
 `entre` (hallway), `soverom1` (bedroom by the balcony), `garderobe` (closet under soverom1), `soverom2`, `soverom3`,
 `balkong1` (by the living room), `balkong2` (by soverom1).
 
-Text fields are inserted as HTML, so `<b>`, `<br>` and emoji work.
+Text fields are inserted as HTML, so `<b>` and `<br>` work. No emoji anywhere (owner preference).
 
 **Changing an `id` changes the QR code** — reprint that label. Everything currently in hunt.js is `PLACEHOLDER`
 content; `npm run check` counts what's left.
