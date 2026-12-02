@@ -66,6 +66,6 @@ export default {
     done: 'Ferdig!',
     nothingHere: 'ingenting funnet her ennå 👀',
     foundHere: '{n} funnet her ⭐',
-    mapHint: 'Dra for å snu · trykk på et rom',
+    mapHint: 'Dra for å snu · knip for å zoome · trykk på et rom',
   },
 };

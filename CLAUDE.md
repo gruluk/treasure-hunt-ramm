@@ -3,7 +3,8 @@
 A mobile-first web game for a date: she scans QR codes (printed on a Brother label printer) hidden around the
 apartment. Each code unlocks the next riddle. A cartoon 3D model of the apartment shows a gem where each found clue was.
 
-No build step, no dependencies. `npm start` → http://localhost:3000. Hosted on Railway (deploys with `railway up`).
+No build step, no dependencies. `npm start` → http://localhost:3000. Hosted on Railway, which auto-deploys every
+push to `main` of github.com/gruluk/treasure-hunt-ramm. Live: https://treasure-hunt-production-369628ec.up.railway.app
 
 ## Files
 
@@ -52,7 +53,7 @@ content; `npm run check` counts what's left.
 ## After editing
 
 1. `npm run check`
-2. Deploy: `railway up --detach` (the project is linked to Railway service `treasure-hunt`).
+2. Deploy: commit and `git push` to `main` — Railway builds it automatically (takes ~1 min).
 3. Print QR codes from `https://<railway-domain>/print.html` (only after deploying — the QR encodes the site's own URL).
 4. Test on a phone, then reset progress with `/?reset`.
 

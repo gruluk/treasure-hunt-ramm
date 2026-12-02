@@ -16,10 +16,13 @@ export function createApartment(el, { onRoomTap }) {
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, {
-    enableDamping: true, enablePan: false, minDistance: 5, maxDistance: 22,
+    enableDamping: true, zoomToCursor: true, screenSpacePanning: false, minDistance: 3, maxDistance: 22,
     maxPolarAngle: 1.3, autoRotate: true, autoRotateSpeed: 0.6,
   });
   controls.addEventListener('start', () => (controls.autoRotate = false));
+  // Keep the orbit centre over the apartment so zooming/panning can't lose it off-screen
+  const bounds = new THREE.Box3(new THREE.Vector3(wx(25), 0, wz(75)), new THREE.Vector3(wx(1150), 0, wz(785)));
+  controls.addEventListener('change', () => bounds.clampPoint(controls.target, controls.target));
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0xffd6ef, 2));
   const sun = new THREE.DirectionalLight(0xffffff, 1.5);
