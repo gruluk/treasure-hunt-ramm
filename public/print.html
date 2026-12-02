@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>QR-lapper</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <p class="eyebrow">✦ Kun for den som gjemmer — ikke vis henne denne siden!</p>
+      <h1>QR-lapper</h1>
+      <p>Last ned hver PNG og skriv den ut på Brother-printeren (iPrint&amp;Label / P-touch-appen). Gjem dem der «Gjem» sier.</p>
+    </section>
+    <div class="labels" id="labels"></div>
+  </main>
+  <script type="module">
+    import hunt from '/hunt.js';
+    import { ROOMS } from '/floorplan.js';
+
+    const items = [
+      { n: 'START', file: 'start', url: location.origin + '/', hide: 'Gi henne denne for å starte jakten.' },
+      ...hunt.clues.map((c, i) => ({
+        n: `#${i + 1} · ${ROOMS.find((r) => r.id === c.room)?.name ?? c.room}`,
+        file: `${i + 1}-${c.id}`,
+        url: `${location.origin}/c/${c.id}`,
+        hide: c.hide ?? '',
+      })),
+    ];
+
+    for (const it of items) {
+      const qr = qrcode(0, 'M');
+      qr.addData(it.url);
+      qr.make();
+      const n = qr.getModuleCount(), px = 12, quiet = 4;
+      const cv = document.createElement('canvas');
+      cv.width = cv.height = (n + quiet * 2) * px;
+      const ctx = cv.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.fillStyle = '#000';
+      for (let r = 0; r < n; r++)
+        for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * px, (r + quiet) * px, px, px);
+
+      const div = document.createElement('div');
+      div.className = 'card label';
+      const head = document.createElement('p');
+      head.className = 'eyebrow';
+      head.textContent = it.n;
+      const hide = document.createElement('p');
+      hide.innerHTML = '<b>Gjem:</b> ';
+      hide.append(it.hide);
+      const url = document.createElement('p');
+      url.className = 'muted small';
+      url.textContent = it.url;
+      const a = document.createElement('a');
+      a.className = 'btn';
+      a.download = `qr-${it.file}.png`;
+      a.href = cv.toDataURL('image/png');
+      a.textContent = 'Last ned PNG';
+      div.append(head, cv, hide, url, a);
+      document.getElementById('labels').append(div);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "treasure-hunt-ramm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node check.js"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
